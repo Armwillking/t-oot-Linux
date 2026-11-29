@@ -1,0 +1,4 @@
+config RTL8821CU
+       tristate "rtl8821cu USB"
+       ---help---
+        Help message of RTL8821CU

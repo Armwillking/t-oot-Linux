@@ -1,0 +1,81 @@
+/*
+ * Allwinner Technology CO., Ltd. sun8iw11p1 soc board.
+ *
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	model = "EmbedSky TQT113-Core Board";
+	compatible = "embedsky,tqt113-core", "arm,sun8iw20p1";
+
+    fragment@0 {
+        target-path ="/soc@29000000/lcd0@5461000";
+        target-path-uboot ="/soc@29000000/tv0@5600000";
+        target-path-kernel ="/soc@3000000/tv0@5600000";
+        //target = <&lcd0>;
+        __overlay__ {
+            interface       = <1>;
+            dac_type0       = <0>;
+            dac_src0        = <0>;
+            status =  "okay";
+        };
+    };
+    fragment@1{
+        //target = <&disp>;
+        target-path ="/soc@29000000/disp@0x5000000";
+        target-path-uboot ="/soc@29000000/disp@0x5000000";
+        target-path-kernel ="/soc@3000000/disp@5000000";   
+        __overlay__ {
+            disp_init_enable         = <1>;
+            disp_mode                = <0>;
+
+            screen0_output_type      = <2>;
+            screen0_output_mode      = <14>;
+
+            screen1_output_type      = <1>;
+            screen1_output_mode      = <4>;
+
+            screen1_output_format    = <0>;
+            screen1_output_bits      = <0>;
+            screen1_output_eotf      = <4>;
+            screen1_output_cs        = <257>;
+            screen1_output_dvi_hdmi  = <2>;
+            screen1_output_range     = <2>;
+            screen1_output_scan      = <0>;
+            screen1_output_aspect_ratio = <8>;
+
+            dev0_output_type         = <2>;
+            dev0_output_mode         = <14>;
+            dev0_screen_id           = <0>;
+            dev0_do_hpd              = <0>;
+
+            dev1_output_type         = <4>;
+            dev1_output_mode         = <10>;
+            dev1_screen_id           = <1>;
+            dev1_do_hpd              = <1>;
+
+            def_output_dev           = <0>;
+            hdmi_mode_check          = <1>;
+
+            fb0_format               = <0>;
+            fb0_width                = <1280>;
+            fb0_height               = <800>;
+
+            fb1_format               = <0>;
+            fb1_width                = <0>;
+            fb1_height               = <0>;
+            chn_cfg_mode             = <1>;
+
+            disp_para_zone           = <1>;
+        };
+    };
+    
+#if 0    
+    __symbols__ {
+		lvds0_pins_a = "/fragment@0/__overlay__/lvds0@0";
+		lvds0_pins_b = "/fragment@0/__overlay__/lvds0@1";
+    };
+#endif
+};
